@@ -2,7 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>Single Ajax Portfolio</title>
+        <title>Riomaster Analytics</title>
         <style>
             /* Responsive iframe container */
             .responsive-iframe-container {
@@ -28,66 +28,7 @@
                 transform-origin: center;
             }
 
-            .slider-container {
-                position: relative;
-                width: 80%;
-                margin: auto;
-                overflow: hidden;
-            }
-
-            .slider {
-                display: flex;
-                transition: transform 0.5s ease-in-out;
-            }
-
-            .slider img {
-                width: 100%;
-                flex-shrink: 0;
-            }
-
-            button {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                background-color: rgba(0, 0, 0, 0.5);
-                color: white;
-                border: none;
-                padding: 10px;
-                cursor: pointer;
-                z-index: 10;
-            }
-
-            button.prev {
-                left: 10px;
-            }
-
-            button.next {
-                right: 10px;
-            }
-
             </style>
-            <script>
-                const slider = document.querySelector('.slider');
-                const prevButton = document.querySelector('.prev');
-                const nextButton = document.querySelector('.next');
-                let currentIndex = 0;
-
-                prevButton.addEventListener('click', () => {
-                    currentIndex = (currentIndex > 0) ? currentIndex - 1 : 0;
-                    updateSlider();
-                });
-
-                nextButton.addEventListener('click', () => {
-                    const totalImages = document.querySelectorAll('.slider img').length;
-                    currentIndex = (currentIndex < totalImages - 1) ? currentIndex + 1 : totalImages - 1;
-                    updateSlider();
-                });
-
-                function updateSlider() {
-                    const imageWidth = slider.querySelector('img').clientWidth;
-                    slider.style.transform = `translateX(-${currentIndex * imageWidth}px)`;
-                }
-            </script>
     </head>
     <body>
         <div class="single-work">
@@ -96,29 +37,76 @@
                     <div class="col-md-10 offset-md-1 mb-40">
                         <h1 class="title mb-30">Riomaster Analytics</h1>
                         <p class="mb-30">
-                            Built Riomaster Analytics, a full-stack game analytics platform designed for mobile game studios. The platform provides real-time player insights, level progression analysis, session tracking, retention cohort tables, monetization dashboards, and funnel visualization — all in a single self-hosted solution. It includes a lightweight Unity SDK that game developers can integrate in minutes, along with server-side webhook support for third-party services like Adjust and AppLovin MAX. The dashboard offers a Player Explorer for deep-diving into individual player journeys, a Realtime view for monitoring live activity, and configurable filters across every page. Currently used in production across multiple published mobile games, helping drive data-informed decisions on game design, difficulty balancing, and ad monetization strategy.
+                            Riomaster Analytics is the self-hosted game analytics and LiveOps platform I designed and built end-to-end for Rio Master's mobile and PC game portfolio. It replaces a stack of third-party tools with a single system that covers the whole loop: a Unity SDK collects gameplay, ad and purchase events; a high-throughput ingestion pipeline stores them in ClickHouse; a Next.js dashboard turns them into retention, level-balancing, monetization and user-acquisition insights; and LiveOps tools (remote config, rewards, feedback) plus a one-click build pipeline let the team act on those insights without leaving the dashboard. It runs in production for every Rio Master title and drives day-to-day decisions on difficulty tuning, ad placement and UA spend.
                         </p>
                         <ul class="information">
-                            <li><span class="title">Company:</span> Rio Master Dmcc</li>
-                            <li><span class="title">Website:</span> https://riomasteranalytics.com/</li>
-                            <li><span class="title">Category:</span> Web Application, Analytic Service</li>
+                            <li><span class="title">Company:</span> Rio Master DMCC</li>
+                            <li><span class="title">Role:</span> Sole architect &amp; full-stack developer</li>
+                            <li><span class="title">Website:</span> <a href="https://riomasteranalytics.com/" target="_blank" rel="noopener">riomasteranalytics.com</a></li>
+                            <li><span class="title">Category:</span> Web Application, Game Analytics, LiveOps, CI/CD</li>
+                            <li><span class="title">Stack:</span> Unity C#, Node.js (Fastify), Redis, ClickHouse, PostgreSQL, Next.js, React, Tailwind CSS, Docker, Nginx, Jenkins, Fastlane</li>
                         </ul>
 
-                        <!--<figure class="mt-30"><img src="img/single-work/img-1.jpg" alt=""></figure>-->
-                        <!--<figure class="mt-30"><img src="img/single-work/img-2.jpg" alt=""></figure>-->
+                        <div class="text-left mt-30 mb-30">
+                            <h4>Architecture</h4>
+                            <p>
+                                Unity SDK &rarr; Fastify ingestion API (API-key auth) &rarr; Redis queue &rarr; batch worker &rarr; ClickHouse.
+                                PostgreSQL stores users, roles, games, API keys and LiveOps data. All seven services run with Docker Compose behind Nginx with Let's Encrypt SSL on a Linux VPS.
+                            </p>
 
-                        <div class="slider-container">
-                            <div class="slider">
-                                <img src="img/portfolio/riomaster-analytics-1.png" alt="Image 1">
-                                <img src="img/portfolio/riomaster-analytics-2.png" alt="Image 2">
-                                <img src="img/portfolio/riomaster-analytics-3.png" alt="Image 3">
-                            </div>
-                            <button class="prev">&#10094;</button>
-                            <button class="next">&#10095;</button>
+                            <h4>Analytics Dashboard</h4>
+                            <ul>
+                                <li><strong>Overview &amp; Realtime:</strong> live CCU, events per minute, hourly activity and live event feed with auto-refresh.</li>
+                                <li><strong>Retention:</strong> cohort tables anchored on each player's acquisition version, playtime analysis and filters by platform, version, country and UA source.</li>
+                                <li><strong>Level Analytics &amp; Funnels:</strong> per-level start/complete/fail, churn during and after each level, attempts, win rate, median time and move-fail breakdowns for difficulty balancing; custom event funnels with comparisons.</li>
+                                <li><strong>Monetization:</strong> ad (impression-level revenue) and IAP revenue, ARPU/ARPPU, conversion, breakdowns by ad network, placement, country, product and UA source.</li>
+                                <li><strong>UA Tests:</strong> side-by-side comparison of acquisition channels and campaigns (Meta, Google, AppLovin, organic) on D1/D3/D7 retention, D0 playtime, level progress and ad ARPU.</li>
+                                <li><strong>Player &amp; Event Explorer:</strong> full journey of a single player (levels, sessions, ads, timeline) and a raw, filterable event log for verifying new SDK integrations.</li>
+                                <li>Role-based access (super admin / admin / viewer), global game selector and Excel export.</li>
+                            </ul>
+
+                            <h4>Unity SDK</h4>
+                            <ul>
+                                <li>UPM package for Android and iOS with batched, queued event delivery; session, level, ad, IAP and attribution tracking.</li>
+                                <li>One-click editor setup that registers the game, issues its API key and creates AppLovin MAX ad units through the AppLovin API.</li>
+                                <li>Adjust v5 attribution bridge for per-network UA analysis, and a standalone PC SDK (Windows / macOS / Linux) for Steam games.</li>
+                            </ul>
+
+                            <h4>LiveOps</h4>
+                            <ul>
+                                <li><strong>Remote Config:</strong> typed keys with priority-based overrides targeted by platform, app version, country, player list or percentage rollout.</li>
+                                <li><strong>Rewards:</strong> targeted player grants, redeemable codes with usage limits and time-window campaigns delivered automatically through the SDK.</li>
+                                <li><strong>Feedback:</strong> in-game player feedback with ratings and a device snapshot, with the option to reward the player directly.</li>
+                                <li><strong>Integrations:</strong> Adjust and AppLovin MAX server-to-server webhooks.</li>
+                            </ul>
+
+                            <h4>Build Automation</h4>
+                            <p>
+                                The Build Manager page triggers Jenkins on a Mac mini build server over an SSH tunnel: git pull &rarr; Unity batchmode build &rarr; automatic version bump and commit &rarr; upload to Google Play (Fastlane) or TestFlight / App Store &rarr; Slack notification with store links. Custom Android and iOS post-build processors make CI builds reproducible.
+                            </p>
                         </div>
 
                     </div>
                 </div>
+                <div class="ps-wrap ps-landscape" style="--ps-ratio: 1568 / 772">
+                    <h4 class="mb-20">Screenshots</h4>
+                    <div class="slider-container" data-hint="Business metrics are blurred.">
+                        <div class="slider">
+                            <img src="img/portfolio/riomaster-analytics-overview.jpg" alt="Dashboard Overview">
+                            <img src="img/portfolio/riomaster-analytics-games.jpg" alt="Games">
+                            <img src="img/portfolio/riomaster-analytics-levels.jpg" alt="Level Analytics">
+                            <img src="img/portfolio/riomaster-analytics-retention.jpg" alt="Retention Cohorts">
+                            <img src="img/portfolio/riomaster-analytics-ua-tests.jpg" alt="UA Test Comparison">
+                            <img src="img/portfolio/riomaster-analytics-monetization.jpg" alt="Monetization">
+                            <img src="img/portfolio/riomaster-analytics-remote-config.jpg" alt="Remote Config">
+                            <img src="img/portfolio/riomaster-analytics-builds.jpg" alt="Build Manager">
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    // initProjectSlider lives in js/project-slider.js (loaded by index.html).
+                    if (window.initProjectSlider) initProjectSlider(document.querySelector('.popup-content .slider-container'));
+                </script>
             </div>
         </div>
     </body>

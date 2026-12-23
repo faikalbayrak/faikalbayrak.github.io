@@ -28,66 +28,7 @@
                 transform-origin: center;
             }
 
-            .slider-container {
-                position: relative;
-                width: 80%;
-                margin: auto;
-                overflow: hidden;
-            }
-
-            .slider {
-                display: flex;
-                transition: transform 0.5s ease-in-out;
-            }
-
-            .slider img {
-                width: 100%;
-                flex-shrink: 0;
-            }
-
-            button {
-                position: absolute;
-                top: 50%;
-                transform: translateY(-50%);
-                background-color: rgba(0, 0, 0, 0.5);
-                color: white;
-                border: none;
-                padding: 10px;
-                cursor: pointer;
-                z-index: 10;
-            }
-
-            button.prev {
-                left: 10px;
-            }
-
-            button.next {
-                right: 10px;
-            }
-
             </style>
-            <script>
-                const slider = document.querySelector('.slider');
-                const prevButton = document.querySelector('.prev');
-                const nextButton = document.querySelector('.next');
-                let currentIndex = 0;
-
-                prevButton.addEventListener('click', () => {
-                    currentIndex = (currentIndex > 0) ? currentIndex - 1 : 0;
-                    updateSlider();
-                });
-
-                nextButton.addEventListener('click', () => {
-                    const totalImages = document.querySelectorAll('.slider img').length;
-                    currentIndex = (currentIndex < totalImages - 1) ? currentIndex + 1 : totalImages - 1;
-                    updateSlider();
-                });
-
-                function updateSlider() {
-                    const imageWidth = slider.querySelector('img').clientWidth;
-                    slider.style.transform = `translateX(-${currentIndex * imageWidth}px)`;
-                }
-            </script>
     </head>
     <body>
         <div class="single-work">
@@ -113,20 +54,24 @@ At the bottom of the screen, there are objects waiting to be placed.
                         <!--<figure class="mt-30"><img src="img/single-work/img-1.jpg" alt=""></figure>-->
                         <!--<figure class="mt-30"><img src="img/single-work/img-2.jpg" alt=""></figure>-->
 
-                        <div class="slider-container">
-                            <div class="slider">
-                                <img src="img/portfolio/fittheobject-1.png" alt="Image 1">
-                                <img src="img/portfolio/fittheobject-2.png" alt="Image 2">
-                                <img src="img/portfolio/fittheobject-3.png" alt="Image 3">
-                                <img src="img/portfolio/fittheobject-4.png" alt="Image 4">
-                                <img src="img/portfolio/fittheobject-5.png" alt="Image 5">
-                            </div>
-                            <button class="prev">&#10094;</button>
-                            <button class="next">&#10095;</button>
-                        </div>
-
                     </div>
                 </div>
+                <div class="ps-wrap ps-portrait" style="--ps-ratio: 9 / 16">
+                    <h4 class="mb-20">Screenshots</h4>
+                    <div class="slider-container">
+                        <div class="slider">
+                            <img src="img/portfolio/fittheobject-1.png" alt="Fit The Object">
+                            <img src="img/portfolio/fittheobject-2.png" alt="Fit The Object">
+                            <img src="img/portfolio/fittheobject-3.png" alt="Fit The Object">
+                            <img src="img/portfolio/fittheobject-4.png" alt="Fit The Object">
+                            <img src="img/portfolio/fittheobject-5.png" alt="Fit The Object">
+                        </div>
+                    </div>
+                </div>
+                <script>
+                    // initProjectSlider lives in js/project-slider.js (loaded by index.html).
+                    if (window.initProjectSlider) initProjectSlider(document.querySelector('.popup-content .slider-container'));
+                </script>
             </div>
         </div>
     </body>

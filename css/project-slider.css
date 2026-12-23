@@ -1,0 +1,169 @@
+/* Screenshot slider for the ajax portfolio popups — see js/project-slider.js */
+
+.ps-wrap {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* Landscape (PC / web): break out of the 1140px popup container so screenshots are readable,
+   but never taller than the viewport (minus the popup header and the heading). */
+.ps-wrap.ps-landscape {
+    position: relative;
+    width: min(1500px, 94vw, calc((100vh - 170px) * var(--ps-ratio, 16 / 9)));
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Portrait (mobile): phone-sized, and always fits the viewport height. */
+.ps-wrap.ps-portrait .slider-container {
+    width: min(420px, 85vw, calc(78vh * 9 / 16));
+}
+
+.ps-wrap .slider-container {
+    position: relative;
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+    background: #0f172a;
+}
+
+.ps-wrap .slider {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.ps-wrap .slider img {
+    width: 100%;
+    flex-shrink: 0;
+    aspect-ratio: var(--ps-ratio, 16 / 9);
+    object-fit: cover;
+    object-position: top left;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.ps-wrap .slider-container button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: rgba(15, 23, 42, 0.75);
+    color: #fff;
+    font-size: 22px;
+    line-height: 50px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.ps-wrap .slider-container button:hover {
+    background-color: #1a73e8;
+    transform: translateY(-50%) scale(1.08);
+}
+
+.ps-wrap .slider-container button.prev {
+    left: 16px;
+}
+
+.ps-wrap .slider-container button.next {
+    right: 16px;
+}
+
+.ps-wrap.ps-portrait .slider-container button {
+    width: 44px;
+    height: 44px;
+    line-height: 40px;
+    font-size: 18px;
+}
+
+.ps-wrap.ps-portrait .slider-container button.prev {
+    left: 10px;
+}
+
+.ps-wrap.ps-portrait .slider-container button.next {
+    right: 10px;
+}
+
+.ps-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: linear-gradient(transparent, rgba(15, 23, 42, 0.85));
+    color: #fff;
+    font-size: 15px;
+    text-align: left;
+    pointer-events: none;
+}
+
+.ps-counter {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    padding: 2px 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.ps-thumbs {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.ps-thumbs img {
+    width: 110px;
+    aspect-ratio: var(--ps-ratio, 16 / 9);
+    object-fit: cover;
+    object-position: top left;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.ps-wrap.ps-portrait .ps-thumbs img {
+    width: 52px;
+}
+
+.ps-thumbs img:hover {
+    opacity: 0.9;
+}
+
+.ps-thumbs img.active {
+    opacity: 1;
+    border-color: #1a73e8;
+}
+
+.ps-hint {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #888;
+}
+
+@media (max-width: 576px) {
+    .ps-wrap .slider-container button,
+    .ps-wrap.ps-portrait .slider-container button {
+        width: 40px;
+        height: 40px;
+        line-height: 36px;
+        font-size: 16px;
+    }
+    .ps-thumbs img {
+        width: 64px;
+    }
+}

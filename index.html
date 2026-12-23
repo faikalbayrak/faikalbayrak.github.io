@@ -19,6 +19,8 @@
         <link rel="stylesheet" href="css/style-light.css">
         <!--Color Css-->
         <link rel="stylesheet" href="css/blue-color.css">
+        <!--Portfolio Screenshot Slider Css-->
+        <link rel="stylesheet" href="css/project-slider.css">
 
         <!--Modernizr Js-->
         <script src="js/modernizr.js"></script>
@@ -166,6 +168,14 @@
                                         I have extensive experience in setting up and deploying game servers, real-time multiplayer servers, and backend systems.
                                     </p>
                             
+                                    <h4>Game Analytics, LiveOps & Build Automation</h4>
+                                    <p>
+                                        I designed and built Riomaster Analytics, the self-hosted analytics and LiveOps platform behind Rio Master's games:
+                                        a Unity SDK, a Node.js + Redis + ClickHouse event pipeline, a Next.js dashboard for retention, level balancing,
+                                        monetization and UA analysis, remote config and rewards, and a Jenkins pipeline that builds and ships games to
+                                        Google Play and the App Store with one click.
+                                    </p>
+
                                     <h4>Real-Time Multiplayer Solutions</h4>
                                     <ul>
                                         <li>Matched clients in real time using Microsoft Azure services, allowing them to play on the same server.</li>
@@ -196,7 +206,10 @@
                                     <h4>Technical Skills</h4>
                                     <ul>
                                         <li><strong>Game Development:</strong> Unity, C#</li>
-                                        <li><strong>Backend & Distributed Systems:</strong> Python, Go</li>
+                                        <li><strong>Backend & Distributed Systems:</strong> Node.js (Fastify), Python, Go, Redis</li>
+                                        <li><strong>Databases & Analytics:</strong> ClickHouse, PostgreSQL</li>
+                                        <li><strong>Web:</strong> Next.js, React, Tailwind CSS</li>
+                                        <li><strong>DevOps & CI/CD:</strong> Docker, Nginx, Jenkins, Fastlane, Google Play / App Store Connect pipelines</li>
                                         <li><strong>AI & Computer Vision:</strong> TensorFlow, OpenCV</li>
                                         <li><strong>Blockchain:</strong> Ethereum, Solana, Metamask API</li>
                                         <li><strong>Other Expertise:</strong> Performance Optimization, Distributed Systems, Mobile Platform Development</li>
@@ -465,6 +478,30 @@
                                             </p>
                                             <p class="info">
                                                 • I worked and improved myself in version control and project management systems such as Git and Jira.
+                                            </p>
+                                            <p class="info">
+                                                <strong>Riomaster Analytics — in-house game analytics &amp; LiveOps platform (riomasteranalytics.com)</strong>
+                                            </p>
+                                            <p class="info">
+                                                • Designed and built the studio's self-hosted analytics platform end-to-end as sole developer; it runs in production for every Rio Master mobile and PC title.
+                                            </p>
+                                            <p class="info">
+                                                • Built the event pipeline: Unity SDK → Node.js (Fastify) ingestion API → Redis queue → batch worker → ClickHouse, with PostgreSQL for auth, configuration and LiveOps data; deployed with Docker Compose behind Nginx and Let's Encrypt SSL.
+                                            </p>
+                                            <p class="info">
+                                                • Developed a Next.js / React dashboard with 17 modules: realtime CCU, retention cohorts, level progression &amp; churn analysis, funnels, sessions, monetization (ad revenue + IAP, ARPU/ARPPU), UA channel/campaign comparison, player and raw event explorers, role-based access and Excel export.
+                                            </p>
+                                            <p class="info">
+                                                • Wrote the Unity SDK (UPM package) for Android and iOS with batched event delivery and a one-click editor setup that registers the game, issues its API key and creates AppLovin MAX ad units via API; added an Adjust attribution bridge and a standalone PC SDK for Steam games.
+                                            </p>
+                                            <p class="info">
+                                                • Added LiveOps tools: remote config with targeted, priority-based overrides (platform, version, country, % rollout), a reward system (player grants, redeem codes, timed campaigns) and in-game player feedback.
+                                            </p>
+                                            <p class="info">
+                                                • Automated mobile releases: a Build Manager in the dashboard triggers Jenkins on a Mac mini build server → Unity batchmode build → version bump &amp; commit → Google Play (Fastlane) / TestFlight upload → Slack notification.
+                                            </p>
+                                            <p class="info">
+                                                • Used the data to drive level difficulty tuning, ad placement and UA decisions, and to catch data-quality issues such as bot traffic cohorts and broken ad-event wiring in games.
                                             </p>
                                         </div>
                                         <span class="year">
@@ -852,10 +889,10 @@
                             <div class="item col-lg-4 col-sm-6 web">
                                 <a class="ajax-link" href="single-work-riomaster-analytics.html">
                                     <figure>
-                                        <img src="img/portfolio/riomaster-analytics.png" alt="">
+                                        <img src="img/portfolio/riomaster-analytics-cover.jpg" alt="Riomaster Analytics dashboard">
                                         <figcaption>
-                                            <h4>Rio Master Analytic Service</h4>
-                                            <p>Web Application, Analytic Service</p>
+                                            <h4>Riomaster Analytics</h4>
+                                            <p>Game Analytics &amp; LiveOps Platform</p>
                                         </figcaption>
                                     </figure>
                                 </a>
@@ -1248,6 +1285,8 @@
         <script src="https://maps.google.com/maps/api/js?sensor=false"></script>
         <!--Site Main JS-->
         <script src="js/main.js"></script>
+        <!--Portfolio Screenshot Slider JS-->
+        <script src="js/project-slider.js"></script>
         <script>
             //Particles
             particlesJS.load('particles-js', 'js/particles1.json', function() {
