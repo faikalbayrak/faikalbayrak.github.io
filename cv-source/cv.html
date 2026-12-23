@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Faik Albayrak - CV</title>
+<style>
+    @font-face { font-family: "Fira Sans"; font-weight: 400; src: url("fonts/FiraSans-Regular.ttf"); }
+    @font-face { font-family: "Fira Sans"; font-weight: 700; src: url("fonts/FiraSans-Bold.ttf"); }
+
+    @page { size: A4; margin: 30px 0 34px 0; }
+
+    :root { --red: #961e27; --text: #3d3d3d; --line: #c1c1c1; }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+        font-family: "Fira Sans", sans-serif;
+        font-size: 13px;
+        line-height: 17px;
+        color: var(--text);
+        padding: 0 52px 0 46px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Header */
+    .name {
+        text-align: center;
+        font-size: 35px;
+        line-height: 42px;
+        font-weight: 700;
+        color: #000;
+        margin: 4px 0 13px;
+    }
+    .name span { color: var(--red); }
+    .contact { text-align: center; color: #000; }
+    .contact b { color: var(--red); }
+    .contact .item { margin: 0 4px; white-space: nowrap; }
+
+    /* Sections */
+    h2 {
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+        line-height: 17px;
+        font-weight: 700;
+        color: #000;
+        margin: 21px 0 17px;
+        break-after: avoid;
+    }
+    h2::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: var(--line);
+        margin-left: 8px;
+        position: relative;
+        top: 1px;
+    }
+    section:first-of-type h2 { margin-top: 17px; }
+    .indent { padding-left: 32px; }
+
+    /* Entries */
+    .entry { margin-bottom: 18px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-head { break-inside: avoid; break-after: avoid; }
+    .title { font-size: 16px; line-height: 16px; font-weight: 700; color: #000; }
+    .org { font-size: 15px; line-height: 16px; font-weight: 700; color: #000; }
+    .sub { font-size: 13px; line-height: 17px; font-weight: 700; color: #000; margin-top: 6px; }
+    .meta {
+        font-size: 11px;
+        line-height: 16px;
+        color: var(--red);
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+    .meta svg { width: 12px; height: 12px; flex: none; position: relative; top: -1px; }
+    .meta .loc { margin-left: 2px; display: inline-flex; align-items: center; gap: 4px; }
+    .head-gap { height: 2px; }
+
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { break-inside: avoid; }
+    /* Plain inline marker (no positioning) so text extraction / ATS keeps "• text" order. */
+    li::before { content: "\2022\00a0"; font-size: 16px; line-height: 0; }
+
+    .black { color: #000; }
+
+    /* Skills */
+    .skills { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 17px; }
+
+    /* Certificates: date first, then title */
+    .cert { margin-bottom: 18px; break-inside: avoid; }
+    .cert .meta { margin-bottom: 3px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+    <defs>
+        <symbol id="cal" viewBox="0 0 24 24" fill="none" stroke="#961e27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+        </symbol>
+        <symbol id="pin" viewBox="0 0 24 24" fill="none" stroke="#961e27" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+        </symbol>
+    </defs>
+</svg>
+
+<div class="name">Faik <span>Albayrak</span></div>
+<div class="contact">
+    <span class="item"><b>Date of birth:</b> 26/04/1999</span>
+    <span class="item"><b>Nationality:</b> Turkish</span>
+    <span class="item"><b>Phone number:</b> +90 538 015 2747</span><br>
+    <span class="item"><b>Email address:</b> info@faikalbayrak.com</span>
+    <span class="item"><b>Web:</b> https://faikalbayrak.com</span>
+</div>
+
+<section>
+    <h2>Profile</h2>
+    <p class="indent" style="margin:0">
+        I am a Computer Engineer whose priority is always to improve himself and diversify his problem-solving skills.
+        From my school life to the end of my current experiences, I have worked in many areas and produced solutions. I
+        have never limited myself and have continued to research constantly, and I will continue to do so in the future.
+        Today I build and ship mobile and PC games at Rio Master, together with Riomaster Analytics, the analytics,
+        LiveOps and build-automation platform behind them.
+    </p>
+</section>
+
+<section>
+    <h2>Work Experience</h2>
+    <div class="indent">
+
+        <div class="entry">
+            <div class="entry-head">
+                <div class="title">Senior Game Developer</div>
+                <div class="org">Rio Master Games</div>
+                <div class="meta"><svg><use href="#cal"/></svg>03/2025 – present <span class="loc"><svg><use href="#pin"/></svg>İSTANBUL, TÜRKİYE</span></div>
+                <div class="head-gap"></div>
+            </div>
+            <ul>
+                <li>Built a borderless idle game for PC (Steam) in Unity that runs without a background window.</li>
+                <li>Developed a custom API on top of Unity's graphics pipeline that removes the window background and adds display features.</li>
+                <li>Designed an optimized idle-game architecture using established design patterns.</li>
+                <li>Cut RAM and CPU usage by combining a Dependency Injection architecture with Unity Addressables.</li>
+                <li>Built a thread-safe save system (UniTask + semaphores) that writes both locally and to Steam Remote Storage, removing file read/write race conditions.</li>
+                <li>Implemented Steam Achievements, trading cards and Steam Inventory items to strengthen the player experience and community.</li>
+                <li>Shipped the demo and 1.0 release with Steamworks.NET: integrated Steam services into gameplay, set up the store page in Steamworks and delivered the first builds.</li>
+                <li>Managed source control and tasks with Git and Jira.</li>
+            </ul>
+            <div class="sub">Riomaster Analytics – in-house game analytics &amp; LiveOps platform (riomasteranalytics.com)</div>
+            <ul>
+                <li>Designed and built the studio's self-hosted analytics platform end-to-end as sole developer; it runs in production for every Rio Master mobile and PC title.</li>
+                <li>Event pipeline: Unity SDK → Node.js (Fastify) ingestion API → Redis queue → batch worker → ClickHouse, with PostgreSQL for auth, configuration and LiveOps data; deployed with Docker Compose behind Nginx and Let's Encrypt SSL.</li>
+                <li>Next.js / React dashboard with 17 modules: realtime CCU, retention cohorts, level progression &amp; churn, funnels, sessions, monetization (ad revenue + IAP, ARPU/ARPPU), UA channel/campaign comparison, player and event explorers, role-based access.</li>
+                <li>Unity SDK (UPM package) for Android and iOS with batched event delivery and a one-click editor setup that registers the game, issues its API key and creates AppLovin MAX ad units via API; Adjust attribution bridge and a standalone PC SDK for Steam games.</li>
+                <li>LiveOps tools: remote config with targeted, priority-based overrides (platform, version, country, % rollout), rewards (player grants, redeem codes, timed campaigns) and in-game feedback.</li>
+                <li>Automated mobile releases: a dashboard Build Manager triggers Jenkins on a Mac mini build server → Unity batchmode build → version bump &amp; commit → Google Play (Fastlane) / TestFlight upload → Slack notification.</li>
+                <li>Used the data to drive level difficulty tuning, ad placement and UA decisions, and to catch data-quality issues such as bot traffic and broken ad-event wiring.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div class="title">Software Developer</div>
+                <div class="org">No Surrender</div>
+                <div class="meta"><svg><use href="#cal"/></svg>09/2022 – 02/2025 <span class="loc"><svg><use href="#pin"/></svg>İSTANBUL, TÜRKIYE</span></div>
+                <div class="head-gap"></div>
+            </div>
+            <ul>
+                <li>Designed scalable backend architectures for gaming platforms.</li>
+                <li>Built server-authoritative multiplayer game systems with Unity and Photon Bolt.</li>
+                <li>Developed mobile game systems in Unity / C#, including game modes, payments, notifications, clans and friends.</li>
+                <li>Built, tested and released on iOS, Android and Windows, using TestFlight and Google Play Console for testing.</li>
+                <li>Handled game publishing and store page creation with Steamworks.</li>
+                <li>Managed source control and tasks with Git and Jira.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-head">
+                <div class="title">Software developer</div>
+                <div class="org">Mad Byte Games</div>
+                <div class="meta"><svg><use href="#cal"/></svg>06/2022 – 09/2022 <span class="loc"><svg><use href="#pin"/></svg>İSTANBUL, TÜRKIYE</span></div>
+                <div class="head-gap"></div>
+            </div>
+            <ul>
+                <li>Developed multiplayer game systems, services and mechanics for Zula with the Acknex engine and Lite-C.</li>
+                <li>Picked up C programming on the job to work in the engine's native codebase.</li>
+            </ul>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2>Education</h2>
+    <div class="indent">
+        <div class="entry">
+            <div class="entry-head">
+                <div class="title">Computer Engineering</div>
+                <div class="org">Sakarya University</div>
+                <div class="meta"><svg><use href="#cal"/></svg>09/2018 – 05/2022 <span class="loc"><svg><use href="#pin"/></svg>SAKARYA, TÜRKIYE</span></div>
+                <div class="head-gap"></div>
+            </div>
+            <ul>
+                <li>Gained comprehensive knowledge in embedded systems, web development, mobile applications, processor architecture, and hardware design.</li>
+                <li>Participated actively in university projects, collaborating with peers to design and implement innovative solutions.</li>
+                <li>Developed a strong foundation in both software and hardware concepts through hands-on projects and academic training.</li>
+                <li>Enhanced problem-solving skills and technical expertise by working on real-world applications during studies.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section style="break-inside: avoid">
+    <h2>Skills</h2>
+    <div class="indent skills">
+        <div>C#</div><div>DotNet</div><div>Unity Engine</div><div>PostgreSQL</div>
+        <div>PlayFab</div><div>Python</div><div>Image Processing</div><div>Problem Solving</div>
+        <div>Node.js</div><div>Next.js / React</div><div>ClickHouse</div><div>Redis</div>
+        <div>Docker</div><div>Jenkins CI/CD</div><div>Nginx</div><div>SAP-ABAP</div>
+    </div>
+</section>
+
+<section>
+    <h2>Certificates</h2>
+    <div class="indent">
+        <div class="cert">
+            <div class="meta"><svg><use href="#cal"/></svg>04/2025</div>
+            <div class="title">SAP ABAP 50 Hour Expert Consulting Training</div>
+            <div class="org">IMPRESS</div>
+            <div class="black">https://verified.sertifier.com/tr/verify/30945371506329/</div>
+            <div>Completed a 50-hour advanced SAP ABAP consulting program focused on ABAP development, system customization, performance optimization, and best-practice solution design.</div>
+        </div>
+        <div class="cert">
+            <div class="meta"><svg><use href="#cal"/></svg>01/2020</div>
+            <div class="title">Mobile Application Security</div>
+            <div class="org">Bahçeşehir University</div>
+        </div>
+        <div class="cert">
+            <div class="meta"><svg><use href="#cal"/></svg>04/2017</div>
+            <div class="title">Creativity and Management Techniques</div>
+            <div class="org">Joven Academia</div>
+            <div class="black">KGZKYY284</div>
+        </div>
+        <div class="cert">
+            <div class="meta"><svg><use href="#cal"/></svg>04/2017</div>
+            <div class="title">Entrepreneurship</div>
+            <div class="org">Joven Academia</div>
+            <div class="black">KGZHA0284</div>
+        </div>
+        <div class="cert">
+            <div class="meta"><svg><use href="#cal"/></svg>04/2017</div>
+            <div class="title">Diction and Body Language</div>
+            <div class="org">Joven Academia</div>
+            <div class="black">KGZTJD284</div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
